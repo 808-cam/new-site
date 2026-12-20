@@ -1,1 +1,300 @@
-# new-site
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>your site title</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Shining Gold Gem Cursor */
+      html,
+      body,
+      a {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+      }
+
+      body {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2.5rem 1rem 1.5rem;
+        background-color: #9DB4EB;
+        color: #141413;
+        overflow: hidden;
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+
+      /* Subtle Archival Paper Grain Overlay */
+      .paper-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      /* Drifting Ambient B&W Watercolor Washes */
+      .watercolor-layer {
+        position: fixed;
+        inset: -15%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .wash {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(55px);
+        opacity: 0.32;
+      }
+
+      .wash-black {
+        width: 460px;
+        height: 360px;
+        background: radial-gradient(circle, rgba(18, 18, 20, 0.75) 0%, rgba(18, 18, 20, 0) 72%);
+        mix-blend-mode: multiply;
+        top: 12%;
+        left: 18%;
+        animation: drift-ink-1 26s ease-in-out infinite alternate;
+      }
+
+      .wash-white {
+        width: 520px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%);
+        mix-blend-mode: screen;
+        bottom: 14%;
+        right: 16%;
+        animation: drift-ink-2 32s ease-in-out infinite alternate;
+      }
+
+      .wash-charcoal {
+        width: 380px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(30, 32, 38, 0.55) 0%, rgba(30, 32, 38, 0) 70%);
+        mix-blend-mode: multiply;
+        top: 52%;
+        left: 42%;
+        animation: drift-ink-3 28s ease-in-out infinite alternate;
+      }
+
+      @keyframes drift-ink-1 {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(90px, 55px) scale(1.18); }
+      }
+
+      @keyframes drift-ink-2 {
+        0% { transform: translate(0, 0) scale(1.05); }
+        100% { transform: translate(-85px, -60px) scale(0.92); }
+      }
+
+      @keyframes drift-ink-3 {
+        0% { transform: translate(0, 0) scale(0.95); }
+        100% { transform: translate(-60px, 45px) scale(1.15); }
+      }
+
+      /* Interactive Cursor Watercolor Trail Canvas */
+      #ink-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Main Centerpiece Container */
+      main {
+        position: relative;
+        z-index: 3;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Hand-Drawn Pen & Ink Horizontal Oval Frame */
+      .sketch-oval-wrap {
+        position: relative;
+        width: 256px;
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2.25rem;
+        animation: gentle-float 7s ease-in-out infinite;
+      }
+
+      @keyframes gentle-float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+
+      /* Hand-Sketched SVG Ink Rings Around the Oval */
+      .ink-ring-svg {
+        position: absolute;
+        inset: -8px;
+        width: calc(100% + 16px);
+        height: calc(100% + 16px);
+        pointer-events: none;
+        z-index: 3;
+        filter: url(#pen-sketch);
+      }
+
+      .oval-media {
+        width: 244px;
+        height: 148px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 12px 28px rgba(15, 20, 35, 0.22);
+      }
+
+      /* Navigation Links Underneath */
+      .archive-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.95rem;
+      }
+
+      .archive-nav a {
+        position: relative;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.55rem;
+        font-weight: 600;
+        font-style: italic;
+        letter-spacing: 0.04em;
+        color: #141413;
+        text-decoration: none;
+        padding: 0.15rem 0.9rem;
+        transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+        display: inline-block;
+      }
+
+      /* Soft B&W Watercolor Bloom Behind Link on Hover */
+      .archive-nav a::before {
+        content: "";
+        position: absolute;
+        inset: 2px -6px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 75%);
+        opacity: 0;
+        transform: scale(0.6);
+        transition: opacity 0.25s ease, transform 0.28s ease;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* Hand-Drawn Ink Underline on Hover */
+      .archive-nav a::after {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        bottom: 2px;
+        height: 1.5px;
+        background: #141413;
+        filter: url(#pen-sketch);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.25s ease;
+      }
+
+      /* Pop-Up Enlarge Effect on Hover */
+      .archive-nav a:hover {
+        transform: scale(1.26);
+        color: #000000;
+      }
+
+      .archive-nav a:hover::before {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+
+      .archive-nav a:hover::after {
+        transform: scaleX(1);
+      }
+
+      /* Minimal Bottom Copyright */
+      footer {
+        position: relative;
+        z-index: 3;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.78rem;
+        color: #141413;
+        letter-spacing: 0.05em;
+        text-align: center;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- SVG Filter for Authentic Hand-Drawn Fountain Pen Lines -->
+    <svg width="0" height="0" style="position: absolute;">
+      <defs>
+        <filter id="pen-sketch" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Drifting Ambient B&W Watercolor Washes & Paper Texture -->
+    <div class="watercolor-layer">
+      <div class="wash wash-black"></div>
+      <div class="wash wash-white"></div>
+      <div class="wash wash-charcoal"></div>
+    </div>
+    <canvas id="ink-canvas"></canvas>
+    <div class="paper-grain"></div>
+
+    <main>
+      <div class="sketch-oval-wrap">
+        <!-- Hand-Sketched Double Pen-and-Ink Ellipse Border -->
+        <svg class="ink-ring-svg" viewBox="0 0 272 176" fill="none" xmlns="http://w3.org">
+          <ellipse cx="136" cy="88" rx="125" ry="77" stroke="#141413" stroke-width="1.4" stroke-opacity="0.85" />
+          <ellipse cx="137" cy="87" rx="128" ry="80" stroke="#141413" stroke-width="0.75" stroke-dasharray="18 6 42 8" stroke-opacity="0.65" />
+        </svg>
+
+        <!-- Replace YOUR-PHOTO.jpg below with your uploaded filename -->
+        <img
+          class="oval-media"
+          src="YOUR-PHOTO.jpg"
+          alt="site centerpiece"
+        />
+      </div>
+
+      <nav class="archive-nav" aria-label="Main sections">
+              <nav class="archive-nav" aria-label="Main sections">
+        <a href="about.html">about</a>
+        <a href="tea-blends.html">tea blends</a>
+        <a href="forum.html">forum</a>
+      </nav>
+
+    </main>
+
+    <footer>© 2026 . Radidle Botanicals . All rights reserved.</footer>
+
+    <script>
+      const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
