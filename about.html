@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>about</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body,
+      a,
+      button {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+      }
+
+      body {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2.25rem 1.25rem 1.5rem;
+        background-color: #9DB4EB;
+        color: #141413;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        overflow-x: hidden;
+      }
+
+      .paper-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      .wash {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.28;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .wash-1 {
+        width: 480px;
+        height: 360px;
+        background: radial-gradient(circle, rgba(18, 18, 20, 0.7) 0%, rgba(18, 18, 20, 0) 72%);
+        mix-blend-mode: multiply;
+        top: 8%;
+        left: 12%;
+      }
+
+      .wash-2 {
+        width: 520px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%);
+        mix-blend-mode: screen;
+        bottom: 10%;
+        right: 12%;
+      }
+
+      header {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+      }
+
+      /* Mini Oval Back-to-Home Link */
+      .mini-home-oval {
+        width: 86px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1.5px solid #141413;
+        filter: url(#pen-sketch);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: #141413;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.72rem;
+        transition: transform 0.22s ease, background-color 0.22s ease;
+      }
+
+      .mini-home-oval:hover {
+        transform: scale(1.14);
+        background-color: rgba(255, 255, 255, 0.45);
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        position: relative;
+        font-size: 1.45rem;
+        font-weight: 600;
+        font-style: italic;
+        color: #141413;
+        text-decoration: none;
+        padding: 0.1rem 0.65rem;
+        transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        display: inline-block;
+      }
+
+      nav a:hover,
+      nav a.active {
+        transform: scale(1.22);
+      }
+
+      nav a.active::after {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: 1px;
+        height: 1.5px;
+        background: #141413;
+        filter: url(#pen-sketch);
+      }
+
+      main {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 620px;
+        padding: 2.25rem 2rem;
+        background: rgba(255, 255, 255, 0.34);
+        backdrop-filter: blur(6px);
+        border: 1.5px solid rgba(20, 20, 19, 0.75);
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 2.1rem;
+        font-style: italic;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+        text-align: center;
+      }
+
+      p {
+        font-size: 1.35rem;
+        line-height: 1.65;
+        margin-bottom: 1.1rem;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      footer {
+        position: relative;
+        z-index: 3;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.78rem;
+        color: #141413;
+        letter-spacing: 0.05em;
+        padding-top: 2.5rem;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute;">
+      <defs>
+        <filter id="pen-sketch" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="wash wash-1"></div>
+    <div class="wash wash-2"></div>
+    <div class="paper-grain"></div>
+
+    <header>
+      <a href="index.html" class="mini-home-oval" title="Back to main page">index</a>
+      <nav aria-label="Main sections">
+        <a href="about.html" class="active">about</a>
+        <a href="tea-blends.html">tea blends</a>
+        <a href="forum.html">forum</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>about</h1>
+      <p>
+        a quiet digital sanctuary for small-batch herbal infusions, slow mornings, and shared table notes.
+      </p>
+      <p>
+        every blend is composed with whole botanicals, dried roots, and seasonal flowers—crafted to be steeped slowly and remembered.
+      </p>
+    </main>
+
+    <footer>© 2026 . All rights reserved.</footer>
+  </body>
+</html>
