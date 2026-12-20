@@ -246,6 +246,26 @@
         text-align: center;
         opacity: 0.85;
       }
+            /* Portal Zoom Animation When Entering Tea Blends */
+      .portal-active .sketch-oval-wrap {
+        animation: none !important;
+        z-index: 999 !important;
+      }
+
+      .portal-active .oval-media {
+        transform: scale(15);
+        filter: blur(4px);
+        opacity: 0.95;
+        transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1), filter 0.6s ease, opacity 0.65s ease;
+      }
+
+      .portal-active .vine-ring-svg,
+      .portal-active .archive-nav,
+      .portal-active footer {
+        opacity: 0 !important;
+        transition: opacity 0.25s ease !important;
+      }
+
     </style>
   </head>
 
@@ -288,13 +308,27 @@
       <nav class="archive-nav" aria-label="Main sections">
               <nav class="archive-nav" aria-label="Main sections">
         <a href="about.html">about</a>
-        <a href="tea-blends.html">tea blends</a>
+        <a href="tea-blends.html"id="tea-blends-link">tea blends</a>
         <a href="forum.html">forum</a>
       </nav>
 
     </main>
 
     <footer>© 2026 . Radidle Botanicals . All rights reserved.</footer>
+      const teaLink = document.getElementById("tea-blends-link");
+      if (teaLink) {
+        teaLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          document.body.classList.add("portal-active");
+          setTimeout(() => {
+            window.location.href = "tea-blends.html?portal=1";
+          }, 620);
+        });
+      }
+
+      window.addEventListener("pageshow", () => {
+        document.body.classList.remove("portal-active");
+      });
 
     <script>
       const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
