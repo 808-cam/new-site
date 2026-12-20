@@ -218,9 +218,53 @@
         padding-top: 2.5rem;
         opacity: 0.85;
       }
+            /* Portal Reveal Veil on Entry */
+      .portal-veil {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background-image: url("here.jpg");
+        background-size: cover;
+        background-position: center;
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(1.15);
+        transition: opacity 0.65s ease, transform 0.75s ease;
+      }
+
+      .portal-veil.active {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+
+      main, header {
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      body.entering main,
+      body.entering header {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
     </style>
   </head>
   <body>
+        <div class="portal-veil" id="portal-veil"></div>
+    <script>
+      if (window.location.search.indexOf("portal=1") !== -1) {
+        document.body.classList.add("entering");
+        const veil = document.getElementById("portal-veil");
+        veil.classList.add("active");
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            veil.classList.remove("active");
+            document.body.classList.remove("entering");
+          }, 60);
+        });
+      }
+    </script>
+
     <svg width="0" height="0" style="position: absolute;">
       <defs>
         <filter id="pen-sketch" x="-10%" y="-10%" width="120%" height="120%">
