@@ -175,6 +175,12 @@
         background: rgba(255, 255, 255, 0.52);
       }
 
+      .blend-card:target {
+        background: rgba(255, 255, 255, 0.78);
+        border: 2px solid #141413;
+        transform: scale(1.03);
+      }
+
       .blend-no {
         font-family: "Courier Prime", monospace;
         font-size: 0.75rem;
@@ -240,21 +246,21 @@
     <main>
       <h1>tea blends</h1>
       <div class="blends-grid">
-        <article class="blend-card">
+        <article class="blend-card" id="blend-01">
           <div class="blend-no">NO. 01 — CALMING</div>
           <h2 class="blend-name">blue lotus & chamomile</h2>
           <p class="blend-notes">whole egyptian blue lotus petals, wild chamomile flowers, and a whisper of lemon balm.</p>
           <div class="steep-info">200°F · 5–7 MIN</div>
         </article>
 
-        <article class="blend-card">
+        <article class="blend-card" id="blend-02">
           <div class="blend-no">NO. 02 — GROUNDING</div>
           <h2 class="blend-name">roasted oolong & fig</h2>
           <p class="blend-notes">charcoal-roasted high-mountain oolong layered with sun-dried mission fig and cacao husk.</p>
           <div class="steep-info">195°F · 3–4 MIN</div>
         </article>
 
-        <article class="blend-card">
+        <article class="blend-card" id="blend-03">
           <div class="blend-no">NO. 03 — CLARITY</div>
           <h2 class="blend-name">silver needle & mint</h2>
           <p class="blend-notes">early-spring white peony buds with crushed spearmint leaf and dried pear blossom.</p>
