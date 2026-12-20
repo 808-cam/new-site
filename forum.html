@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>forum</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body,
+      a,
+      button,
+      select {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+      }
+
+      body {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2.25rem 1.25rem 1.5rem;
+        background-color: #9DB4EB;
+        color: #141413;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        overflow-x: hidden;
+      }
+
+      .paper-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      .wash {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.28;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .wash-1 {
+        width: 480px;
+        height: 360px;
+        background: radial-gradient(circle, rgba(18, 18, 20, 0.7) 0%, rgba(18, 18, 20, 0) 72%);
+        mix-blend-mode: multiply;
+        top: 12%;
+        left: 16%;
+      }
+
+      .wash-2 {
+        width: 520px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%);
+        mix-blend-mode: screen;
+        bottom: 10%;
+        right: 16%;
+      }
+
+      header {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .mini-home-oval {
+        width: 86px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1.5px solid #141413;
+        filter: url(#pen-sketch);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: #141413;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.72rem;
+        transition: transform 0.22s ease, background-color 0.22s ease;
+      }
+
+      .mini-home-oval:hover {
+        transform: scale(1.14);
+        background-color: rgba(255, 255, 255, 0.45);
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        position: relative;
+        font-size: 1.45rem;
+        font-weight: 600;
+        font-style: italic;
+        color: #141413;
+        text-decoration: none;
+        padding: 0.1rem 0.65rem;
+        transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        display: inline-block;
+      }
+
+      nav a:hover,
+      nav a.active {
+        transform: scale(1.22);
+      }
+
+      nav a.active::after {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: 1px;
+        height: 1.5px;
+        background: #141413;
+        filter: url(#pen-sketch);
+      }
+
+      main {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 660px;
+      }
+
+      h1 {
+        font-size: 2.1rem;
+        font-style: italic;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+
+      .compose-box {
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(6px);
+        border: 1.5px solid rgba(20, 20, 19, 0.75);
+        border-radius: 18px;
+        margin-bottom: 1.75rem;
+      }
+
+      .compose-row {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      input,
+      select,
+      textarea {
+        font-family: "Courier Prime", monospace;
+        font-size: 0.85rem;
+        color: #141413;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1.25px solid rgba(20, 20, 19, 0.65);
+        border-radius: 10px;
+        padding: 0.6rem 0.8rem;
+        outline: none;
+      }
+
+      input {
+        flex: 1;
+        min-width: 150px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 82px;
+        resize: vertical;
+        margin-bottom: 0.75rem;
+      }
+
+      button {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.2rem;
+        font-style: italic;
+        font-weight: 600;
+        color: #141413;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1.5px solid #141413;
+        border-radius: 999px;
+        padding: 0.4rem 1.4rem;
+        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+      }
+
+      button:hover {
+        transform: scale(1.08);
+        background: #ffffff;
+      }
+
+      .posts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .post-card {
+        padding: 1.25rem 1.4rem;
+        background: rgba(255, 255, 255, 0.32);
+        backdrop-filter: blur(5px);
+        border: 1.25px solid rgba(20, 20, 19, 0.6);
+        border-radius: 16px;
+      }
+
+      .post-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.75rem;
+        margin-bottom: 0.6rem;
+        opacity: 0.9;
+      }
+
+      .tag-group {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+      }
+
+      .post-tag {
+        border: 1px solid #141413;
+        border-radius: 999px;
+        padding: 0.15rem 0.65rem;
+        text-decoration: none;
+        color: #141413;
+        background: rgba(255, 255, 255, 0.4);
+        transition: transform 0.18s ease, background-color 0.18s ease;
+        display: inline-block;
+      }
+
+      .post-tag:hover {
+        transform: scale(1.08);
+        background: #ffffff;
+      }
+
+      .blend-ref {
+        background: rgba(20, 20, 19, 0.85);
+        color: #ffffff;
+      }
+
+      .blend-ref:hover {
+        background: #000000;
+        color: #fef08a;
+      }
+
+      .post-body {
+        font-size: 1.28rem;
+        line-height: 1.55;
+      }
+
+      footer {
+        position: relative;
+        z-index: 3;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.78rem;
+        color: #141413;
+        letter-spacing: 0.05em;
+        padding-top: 2.5rem;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute;">
+      <defs>
+        <filter id="pen-sketch" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="wash wash-1"></div>
+    <div class="wash wash-2"></div>
+    <div class="paper-grain"></div>
+
+    <header>
+      <a href="index.html" class="mini-home-oval" title="Back to main page">index</a>
+      <nav aria-label="Main sections">
+        <a href="about.html">about</a>
+        <a href="tea-blends.html">tea blends</a>
+        <a href="forum.html" class="active">forum</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>forum</h1>
+
+      <form class="compose-box" id="forum-form">
+        <div class="compose-row">
+          <input type="text" id="author-input" placeholder="your name" required maxlength="40" />
+          <select id="tag-input" aria-label="Topic tag">
+            <option value="tasting note">tasting note</option>
+            <option value="steep log">steep log</option>
+            <option value="question">question</option>
+          </select>
+          <select id="blend-input" aria-label="Reference a tea blend">
+            <option value="">general (all blends)</option>
+            <option value="blend-01|no. 01 blue lotus & chamomile">no. 01 · blue lotus & chamomile</option>
+            <option value="blend-02|no. 02 roasted oolong & fig">no. 02 · roasted oolong & fig</option>
+            <option value="blend-03|no. 03 silver needle & mint">no. 03 · silver needle & mint</option>
+          </select>
+        </div>
+        <textarea id="message-input" placeholder="leave a note for the table..." required maxlength="500"></textarea>
+        <button type="submit">leave a note</button>
+      </form>
+
+      <div class="posts-list" id="posts-list"></div>
+    </main>
+
+    <footer>© 2026 . All rights reserved.</footer>
+
+    <script>
+      const STORAGE_KEY = "tea_forum_notes_v2";
+      const defaultPosts = [
+        {
+          author: "cam",
+          tag: "steep log",
+blendId: "blend-01",
+blendLabel: "no. 01 blue lotus & chamomile",
+date: "dec 20, 2026",
+message: "steeped for six minutes before dawn—floral, honeyed, and peaceful."
+},
+{
+author: "mira",
+tag: "tasting note",
+blendId: "blend-02",
+blendLabel: "no. 02 roasted oolong & fig",
+date: "dec 19, 2026",
+message: "pairs so well with rainy weather and warm toast."
+}
+];
+      function loadPosts() {
+try {
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+return Array.isArray(saved) && saved.length ? saved : defaultPosts;
+} catch {
+return defaultPosts;
+}
+}
+function renderPosts() {
+const list = document.getElementById("posts-list");
+const posts = loadPosts();
+list.innerHTML = "";
+posts.forEach((p) => {
+const card = document.createElement("article");
+card.className = "post-card";
+const meta = document.createElement("div");
+meta.className = "post-meta";
+  const authorSpan = document.createElement("span");
+authorSpan.textContent = p.author + " · " + p.date;
+const tagGroup = document.createElement("div");
+tagGroup.className = "tag-group";
+const blendUrl = p.blendId ? "tea-blends.html#" + p.blendId : "tea-blends.html";
+if (p.blendLabel) {
+const blendLink = document.createElement("a");
+blendLink.href = blendUrl;
+blendLink.className = "post-tag blend-ref";
+blendLink.textContent = "↗ " + p.blendLabel;
+tagGroup.appendChild(blendLink);
+}
+  const topicLink = document.createElement("a");
+topicLink.href = blendUrl;
+topicLink.className = "post-tag";
+topicLink.textContent = p.tag;
+tagGroup.appendChild(topicLink);
+meta.appendChild(authorSpan);
+meta.appendChild(tagGroup);
+const body = document.createElement("p");
+body.className = "post-body";
+body.textContent = p.message;
+card.appendChild(meta);
+card.appendChild(body);
+list.appendChild(card);
+});
+}
+      document.getElementById("forum-form").addEventListener("submit", (e) => {
+e.preventDefault();
+const author = document.getElementById("author-input").value.trim();
+const tag = document.getElementById("tag-input").value;
+const blendRaw = document.getElementById("blend-input").value;
+const message = document.getElementById("message-input").value.trim();
+if (!author || !message) return;
+let blendId = "";
+let blendLabel = "";
+if (blendRaw && blendRaw.indexOf("::") !== -1) {
+const splitIndex = blendRaw.indexOf("::");
+blendId = blendRaw.slice(0, splitIndex);
+blendLabel = blendRaw.slice(splitIndex + 2);
+}
+        const now = new Date().toLocaleDateString("en-US", {
+month: "short",
+day: "numeric",
+year: "numeric"
+}).toLowerCase();
+const posts = loadPosts();
+posts.unshift({ author, tag, blendId, blendLabel, date: now, message });
+localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+document.getElementById("message-input").value = "";
+renderPosts();
+});
+renderPosts();
