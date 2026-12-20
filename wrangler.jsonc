@@ -1,0 +1,7 @@
+{
+  "name": "YOUR-CLOUDFLARE-WORKER-NAME",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "."
+  }
+}
