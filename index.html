@@ -151,9 +151,9 @@
             /* Curved Top & Bottom Title Hugging the Oval Boundaries */
       .curved-title-svg {
         position: absolute;
-        inset: -38px -22px;
-        width: calc(100% + 44px);
-        height: calc(100% + 76px);
+        inset: -32px -20px;
+        width: calc(100% + 40px);
+        height: calc(100% + 64px);
         pointer-events: none;
         z-index: 5;
         overflow: visible;
@@ -348,12 +348,13 @@
     <div class="paper-grain"></div>
     <div class="vortex-vignette"></div>
 
-    <main>
-              <!-- Top ("Radicle") & Bottom ("Botanicals") Curved Within Oval Boundaries -->
-        <svg class="curved-title-svg" viewBox="0 0 300 236">
+       <main>
+      <div class="sketch-oval-wrap">
+        <!-- Top ("Radicle") & Bottom ("Botanicals") Curved Along the Oval Rim -->
+        <svg class="curved-title-svg" viewBox="0 0 296 224" xmlns="http://w3.org">
           <defs>
-            <path id="oval-top-arch" d="M 24 118 A 126 84 0 0 1 276 118" />
-            <path id="oval-bottom-arch" d="M 22 124 A 128 88 0 0 0 278 124" />
+            <path id="oval-top-arch" d="M 22 112 A 126 84 0 0 1 274 112" />
+            <path id="oval-bottom-arch" d="M 18 116 A 130 92 0 0 0 278 116" />
           </defs>
           <text class="curved-title-text">
             <textPath href="#oval-top-arch" startOffset="50%" text-anchor="middle">
@@ -367,7 +368,7 @@
           </text>
         </svg>
 
-                <!-- Hand-Sketched Double Pen-and-Ink Ellipse Border -->
+        <!-- Hand-Sketched Double Pen-and-Ink Ellipse Border -->
         <svg class="ink-ring-svg" viewBox="0 0 272 176" fill="none" xmlns="http://w3.org">
           <ellipse cx="136" cy="88" rx="125" ry="77" stroke="#141413" stroke-width="1.4" stroke-opacity="0.85" />
           <ellipse cx="137" cy="87" rx="128" ry="80" stroke="#141413" stroke-width="0.75" stroke-dasharray="18 6 42 8" stroke-opacity="0.65" />
@@ -386,6 +387,7 @@
         <a href="forum.html">forum</a>
       </nav>
     </main>
+
 
     <footer>© 2026 . Radicle Botanicals . All rights reserved.</footer>
 
