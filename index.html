@@ -139,7 +139,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 2.25rem;
+        margin-bottom: 3.15rem;
         animation: gentle-float 7s ease-in-out infinite;
       }
 
@@ -148,14 +148,12 @@
         50% { transform: translateY(-6px); }
       }
 
-      /* Curved Elliptical Header Floating Over Top of Oval */
+            /* Curved Top & Bottom Title Hugging the Oval Boundaries */
       .curved-title-svg {
         position: absolute;
-        top: -58px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 420px;
-        height: 170px;
+        inset: -38px -22px;
+        width: calc(100% + 44px);
+        height: calc(100% + 76px);
         pointer-events: none;
         z-index: 5;
         overflow: visible;
@@ -163,13 +161,14 @@
 
       .curved-title-text {
         font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 2.0rem;
+        font-size: 1.85rem;
         font-weight: 600;
         font-style: italic;
         letter-spacing: 0.08em;
         fill: #141413;
-        opacity: 0.9;
+        opacity: 0.92;
       }
+
 
       /* Hand-Sketched SVG Ink Rings Around the Oval */
       .ink-ring-svg {
@@ -350,18 +349,24 @@
     <div class="vortex-vignette"></div>
 
     <main>
-      <div class="sketch-oval-wrap">
-        <!-- Large Curved Title Arching Over the Oval -->
-        <svg class="curved-title-svg" viewBox="0 0 420 170">
+              <!-- Top ("Radicle") & Bottom ("Botanicals") Curved Within Oval Boundaries -->
+        <svg class="curved-title-svg" viewBox="0 0 300 236">
           <defs>
-            <path id="oval-arch" d="M 30 148 A 180 112 0 0 1 390 148" />
+            <path id="oval-top-arch" d="M 24 118 A 126 84 0 0 1 276 118" />
+            <path id="oval-bottom-arch" d="M 22 124 A 128 88 0 0 0 278 124" />
           </defs>
           <text class="curved-title-text">
-            <textPath href="#oval-arch" startOffset="50%" text-anchor="middle">
-              Radicle Botanicals
+            <textPath href="#oval-top-arch" startOffset="50%" text-anchor="middle">
+              Radicle
+            </textPath>
+          </text>
+          <text class="curved-title-text">
+            <textPath href="#oval-bottom-arch" startOffset="50%" text-anchor="middle">
+              Botanicals
             </textPath>
           </text>
         </svg>
+
                 <!-- Hand-Sketched Double Pen-and-Ink Ellipse Border -->
         <svg class="ink-ring-svg" viewBox="0 0 272 176" fill="none" xmlns="http://w3.org">
           <ellipse cx="136" cy="88" rx="125" ry="77" stroke="#141413" stroke-width="1.4" stroke-opacity="0.85" />
