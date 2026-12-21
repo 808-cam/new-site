@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tea basket — Radicle Botanicals</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body,
+      a,
+      button {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+      }
+
+      body {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4.5rem 1.25rem 1.5rem;
+        background-color: #9DB4EB;
+        color: #141413;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        overflow-x: hidden;
+      }
+
+      .paper-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      .top-utility {
+        position: fixed;
+        top: 1.15rem;
+        right: 1.5rem;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 2.1rem;
+      }
+
+      .signin-link {
+        font-size: 1.25rem;
+        font-style: italic;
+        font-weight: 600;
+        color: #141413;
+        text-decoration: none;
+      }
+
+      .basket-btn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: #141413;
+      }
+
+      .basket-count {
+        position: absolute;
+        top: -6px;
+        right: -9px;
+        min-width: 19px;
+        height: 19px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #141413;
+        color: #fff9ed;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.72rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      header {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+      }
+
+      .mini-home-oval {
+        width: 86px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1.5px solid #141413;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: #141413;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.72rem;
+      }
+
+      nav {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        font-size: 1.45rem;
+        font-weight: 600;
+        font-style: italic;
+        color: #141413;
+        text-decoration: none;
+      }
+
+      main {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 680px;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.42);
+        backdrop-filter: blur(6px);
+        border: 1.5px solid rgba(20, 20, 19, 0.75);
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+        font-style: italic;
+        margin-bottom: 1.25rem;
+        text-align: center;
+      }
+
+      .order-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.9rem 0;
+        border-bottom: 1px dashed rgba(20, 20, 19, 0.45);
+        gap: 1rem;
+      }
+
+      .item-title {
+        font-size: 1.35rem;
+        font-style: italic;
+        font-weight: 600;
+      }
+
+      .item-sub {
+        font-family: "Courier Prime", monospace;
+        font-size: 0.78rem;
+        opacity: 0.8;
+      }
+
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: "Courier Prime", monospace;
+      }
+
+      .qty-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1.2px solid #141413;
+        background: rgba(255, 255, 255, 0.7);
+        font-family: "Courier Prime", monospace;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.95rem;
+        margin-top: 1.25rem;
+        padding-top: 0.75rem;
+        border-top: 1.5px solid #141413;
+      }
+
+      .checkout-section {
+        margin-top: 1.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .mode-tabs {
+        display: flex;
+        gap: 0.65rem;
+      }
+
+      .mode-tab {
+        flex: 1;
+        padding: 0.5rem;
+        border-radius: 10px;
+        border: 1.25px solid #141413;
+        background: rgba(255, 255, 255, 0.5);
+        font-family: "Courier Prime", monospace;
+        font-size: 0.8rem;
+      }
+
+      .mode-tab.active {
+        background: #141413;
+        color: #fff9ed;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.65rem 0.85rem;
+        border-radius: 10px;
+        border: 1.25px solid rgba(20, 20, 19, 0.7);
+        background: rgba(255, 255, 255, 0.75);
+        font-family: "Courier Prime", monospace;
+        font-size: 0.85rem;
+      }
+
+      .pay-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+        padding: 0.65rem 1.25rem;
+        border-radius: 999px;
+        border: 1.5px solid #141413;
+        background: #141413;
+        color: #fff9ed;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.35rem;
+        font-style: italic;
+        font-weight: 600;
+      }
+
+      .pay-btn:hover {
+        background: #2c2c29;
+      }
+
+      .status-note {
+        font-family: "Courier Prime", monospace;
+        font-size: 0.8rem;
+        text-align: center;
+        margin-top: 0.75rem;
+        line-height: 1.45;
+      }
+
+      footer {
+        position: relative;
+        z-index: 3;
+        font-family: "Courier Prime", monospace;
+        font-size: 0.78rem;
+        color: #141413;
+        padding-top: 2.5rem;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="paper-grain"></div>
+
+    <div class="top-utility">
+      <a href="account.html" class="signin-link" id="utility-signin">sign in</a>
+      <a href="basket.html" class="basket-btn" title="View tea basket">
+        <svg width="34" height="30" viewBox="0 0 36 32" fill="none" xmlns="http://w3.org">
+          <path d="M10 13 C10 4, 26 4, 26 13" stroke="#5c3a21" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M4 13 L32 13 L28 27 C27.6 28.5 26.4 29.5 24.8 29.5 L11.2 29.5 C9.6 29.5 8.4 28.5 8 27 L4 13 Z" fill="#c89d6c" stroke="#4a2e18" stroke-width="1.8" stroke-linejoin="round" />
+          <line x1="6" y1="18.5" x2="30" y2="18.5" stroke="#4a2e18" stroke-width="1.3" />
+          <line x1="7.5" y1="24" x2="28.5" y2="24" stroke="#4a2e18" stroke-width="1.3" />
+          <line x1="12" y1="13" x2="13.5" y2="29.5" stroke="#4a2e18" stroke-width="1.2" />
+          <line x1="18" y1="13" x2="18" y2="29.5" stroke="#4a2e18" stroke-width="1.2" />
+          <line x1="24" y1="13" x2="22.5" y2="29.5" stroke="#4a2e18" stroke-width="1.2" />
+        </svg>
+        <span class="basket-count" id="basket-count">0</span>
+      </a>
+    </div>
+
+    <header>
+      <a href="index.html" class="mini-home-oval">index</a>
+      <nav>
+        <a href="about.html">about</a>
+        <a href="tea-blends.html">tea blends</a>
+        <a href="forum.html">forum</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>your tea basket</h1>
+      <div id="order-list"></div>
+      <div class="summary-row" id="summary-row">
+        <span>subtotal</span>
+        <span id="subtotal-amount">$0.00</span>
+      </div>
+
+      <form class="checkout-section" id="checkout-form">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="guest-tab">guest checkout</button>
+          <a href="account.html" class="mode-tab" style="text-align:center; text-decoration:none; color:inherit;">member sign in</a>
+        </div>
+        <input type="text" id="ship-name" placeholder="full name" required />
+        <input type="email" id="ship-email" placeholder="email for order receipt" required />
+        <input type="text" id="ship-address" placeholder="shipping address, city, state, zip" required />
+        <button type="submit" class="pay-btn">proceed to payment (apple pay / card)</button>
+        <p class="status-note" id="checkout-status">
+          guest checkout enabled · no account required
+        </p>
+      </form>
+    </main>
+
+    <footer>© 2026 . Radicle Botanicals . All rights reserved.</footer>
+
+    <script>
+      const CART_KEY = "radicle_basket_v1";
+      const USER_KEY = "radicle_member_v1";
+
+      function getCart() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(CART_KEY));
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+                    return new Array();
+        }
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        renderBasket();
+      }
+
+      try {
+        const member = JSON.parse(localStorage.getItem(USER_KEY));
+        if (member && member.name) {
+          document.getElementById("utility-signin").textContent = member.name.toLowerCase();
+          document.getElementById("ship-name").value = member.name;
+          if (member.email) document.getElementById("ship-email").value = member.email;
+          if (member.address) document.getElementById("ship-address").value = member.address;
+          document.getElementById("checkout-status").textContent = "signed in as " + member.name.toLowerCase();
+        }
+      } catch {}
+
+      function renderBasket() {
+        const cart = getCart();
+        const list = document.getElementById("order-list");
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        document.getElementById("basket-count").textContent = totalQty;
+        document.getElementById("subtotal-amount").textContent = "$" + subtotal.toFixed(2);
+        list.innerHTML = "";
+
+        if (!cart.length) {
+          const emptyMsg = document.createElement("p");
+          emptyMsg.style.textAlign = "center";
+          emptyMsg.style.fontSize = "1.25rem";
+          emptyMsg.style.fontStyle = "italic";
+          emptyMsg.style.padding = "1.5rem 0";
+          emptyMsg.textContent = "your wooden basket is currently empty. ";
+
+          const shopLink = document.createElement("a");
+          shopLink.href = "tea-blends.html";
+          shopLink.style.color = "#141413";
+          shopLink.textContent = "explore tea blends →";
+
+          emptyMsg.appendChild(shopLink);
+          list.appendChild(emptyMsg);
+          document.getElementById("checkout-form").style.display = "none";
+          return;
+        }
+
+        document.getElementById("checkout-form").style.display = "flex";
+        cart.forEach((item, index) => {
+          const row = document.createElement("div");
+          row.className = "order-item";
+
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "item-title";
+          title.textContent = item.name;
+          const sub = document.createElement("div");
+          sub.className = "item-sub";
+          sub.textContent = item.size + " · $" + item.price + " each";
+          info.appendChild(title);
+          info.appendChild(sub);
+
+          const controls = document.createElement("div");
+          controls.className = "qty-controls";
+
+          const decBtn = document.createElement("button");
+          decBtn.type = "button";
+          decBtn.className = "qty-btn";
+          decBtn.textContent = "−";
+          decBtn.addEventListener("click", () => {
+            const updated = getCart();
+            updated[index].qty -= 1;
+            if (updated[index].qty <= 0) updated.splice(index, 1);
+            saveCart(updated);
+          });
+
+          const qtySpan = document.createElement("span");
+          qtySpan.textContent = item.qty;
+
+          const incBtn = document.createElement("button");
+          incBtn.type = "button";
+          incBtn.className = "qty-btn";
+          incBtn.textContent = "+";
+          incBtn.addEventListener("click", () => {
+            const updated = getCart();
+            updated[index].qty += 1;
+            saveCart(updated);
+          });
+
+          controls.appendChild(decBtn);
+          controls.appendChild(qtySpan);
+          controls.appendChild(incBtn);
+
+          row.appendChild(info);
+          row.appendChild(controls);
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById("checkout-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("checkout-status").textContent =
+          "order ready! connect your Stripe Payment Link or Worker checkout endpoint here to process live card & Apple Pay payments.";
+      });
+
+      renderBasket();
+    </script>
+  </body>
+</html>
+
