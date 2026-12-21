@@ -22,22 +22,37 @@
       html,
       body,
       a {
-        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+      }
+
+      html,
+      body {
+        height: 100%;
+        min-height: 100vh;
       }
 
       body {
         position: relative;
-        min-height: 100vh;how 
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        padding: 2.5rem 1rem 1.5rem;
+        padding: 2rem 1rem 1.5rem;
         background-color: #9DB4EB;
         color: #141413;
         overflow: hidden;
         font-family: "Cormorant Garamond", Georgia, serif;
         perspective: 750px;
+      }
+
+      /* Dedicated Periwinkle Background Layer That Shrinks Into the Portal */
+      .bg-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background-color: #9DB4EB;
+        pointer-events: none;
+        transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1), border-radius 0.9s ease, opacity 0.9s ease;
       }
 
       /* Subtle Archival Paper Grain Overlay */
@@ -129,17 +144,20 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        transform-style: preserve-3d;
+        transform-origin: 50% 38%;
       }
 
-      /* Hand-Drawn Pen & Ink Horizontal Oval Frame */
+      /* Expanded Horizontal Oval (+3cm on each side) */
       .sketch-oval-wrap {
         position: relative;
-        width: 256px;
-        height: 160px;
+        width: min(456px, 88vw);
+        height: 204px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 3.15rem;
+        margin-top: 1.5rem;
+        margin-bottom: 3.6rem;
         animation: gentle-float 7s ease-in-out infinite;
       }
 
@@ -148,29 +166,30 @@
         50% { transform: translateY(-6px); }
       }
 
-            /* Curved Top & Bottom Title Hugging the Oval Boundaries */
+      /* Light Pen-and-Ink Curved Title Around Top & Bottom of Oval */
       .curved-title-svg {
         position: absolute;
-        inset: -32px -20px;
-        width: calc(100% + 40px);
-        height: calc(100% + 64px);
+        inset: -44px -18px;
+        width: calc(100% + 36px);
+        height: calc(100% + 88px);
         pointer-events: none;
         z-index: 5;
         overflow: visible;
+        filter: url(#pen-sketch);
       }
 
       .curved-title-text {
         font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 1.85rem;
-        font-weight: 600;
+        font-size: 1.95rem;
+        font-weight: 500;
         font-style: italic;
-        letter-spacing: 0.08em;
-        fill: #141413;
-        opacity: 0.92;
+        letter-spacing: 0.1em;
+        fill: rgba(20, 20, 19, 0.72);
+        stroke: rgba(20, 20, 19, 0.35);
+        stroke-width: 0.45px;
       }
 
-
-      /* Hand-Sketched SVG Ink Rings Around the Oval */
+      /* Hand-Sketched Double Pen-and-Ink Ellipse Border */
       .ink-ring-svg {
         position: absolute;
         inset: -8px;
@@ -182,14 +201,14 @@
       }
 
       .oval-media {
-        width: 244px;
-        height: 148px;
+        width: min(440px, 84vw);
+        height: 190px;
         border-radius: 50%;
         object-fit: cover;
         display: block;
         position: relative;
         z-index: 2;
-        box-shadow: 0 12px 28px rgba(15, 20, 35, 0.22);
+        box-shadow: 0 12px 28px rgba(15, 20, 35, 0.2);
       }
 
       /* Navigation Links Underneath */
@@ -214,7 +233,6 @@
         display: inline-block;
       }
 
-      /* Soft B&W Watercolor Bloom Behind Link on Hover */
       .archive-nav a::before {
         content: "";
         position: absolute;
@@ -228,7 +246,6 @@
         pointer-events: none;
       }
 
-      /* Hand-Drawn Ink Underline on Hover */
       .archive-nav a::after {
         content: "";
         position: absolute;
@@ -243,7 +260,6 @@
         transition: transform 0.25s ease;
       }
 
-      /* Pop-Up Enlarge Effect on Hover */
       .archive-nav a:hover {
         transform: scale(1.26);
         color: #000000;
@@ -258,28 +274,21 @@
         transform: scaleX(1);
       }
 
-      /* Minimal Bottom Copyright */
+      /* Pinned Bottom Footer */
       footer {
         position: relative;
         z-index: 3;
+        width: 100%;
         font-family: "Courier Prime", monospace;
         font-size: 0.78rem;
         color: #141413;
         letter-spacing: 0.05em;
         text-align: center;
+        padding-top: 1rem;
         opacity: 0.85;
       }
-            /* Dedicated Periwinkle Background Layer That Shrinks Into the Portal */
-      .bg-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        background-color: #9DB4EB;
-        border-radius: 0%;
-        pointer-events: none;
-        transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1), border-radius 0.9s ease, opacity 0.9s ease;
-      }
 
+      /* Clean 1.15s Portal Zoom Into Center of Oval */
       .portal-active .bg-backdrop {
         transform: scale(0.05);
         border-radius: 50%;
@@ -294,12 +303,6 @@
         transition: transform 0.9s ease, opacity 0.6s ease !important;
       }
 
-      /* Clean 1.15s Zoom Into Center of Oval (Flowers Take Over Screen) */
-      main {
-        transform-style: preserve-3d;
-        transform-origin: 50% 36%;
-      }
-
       .portal-active .sketch-oval-wrap {
         animation: none !important;
         z-index: 999 !important;
@@ -308,7 +311,7 @@
       .portal-active .oval-media {
         box-shadow: none !important;
         transform: scale(16);
-        transition: transform 1.15s cubic-bezier(0.5, 0, 0.2, 1) !important;
+        transition: transform 0.95s cubic-bezier(0.7, 0, 1, 1) !important;
       }
 
       .portal-active .curved-title-svg,
@@ -318,27 +321,22 @@
         opacity: 0 !important;
         transition: opacity 0.35s ease !important;
       }
-
-
-    
-
- 
     </style>
   </head>
 
   <body>
+    <div class="bg-backdrop"></div>
+
     <!-- SVG Filter for Authentic Hand-Drawn Fountain Pen Lines -->
     <svg width="0" height="0" style="position: absolute;">
       <defs>
         <filter id="pen-sketch" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </defs>
     </svg>
 
-    <!-- Drifting Ambient B&W Watercolor Washes & Paper Texture -->
-        <div class="bg-backdrop"></div>
     <div class="watercolor-layer">
       <div class="wash wash-black"></div>
       <div class="wash wash-white"></div>
@@ -346,15 +344,13 @@
     </div>
     <canvas id="ink-canvas"></canvas>
     <div class="paper-grain"></div>
-    <div class="vortex-vignette"></div>
 
-       <main>
+    <main>
       <div class="sketch-oval-wrap">
-        <!-- Top ("Radicle") & Bottom ("Botanicals") Curved Along the Oval Rim -->
-        <svg class="curved-title-svg" viewBox="0 0 296 224" xmlns="http://w3.org">
+        <svg class="curved-title-svg" viewBox="0 0 492 292" xmlns="http://w3.org">
           <defs>
-            <path id="oval-top-arch" d="M 22 112 A 126 84 0 0 1 274 112" />
-            <path id="oval-bottom-arch" d="M 18 116 A 130 92 0 0 0 278 116" />
+            <path id="oval-top-arch" d="M 24 146 A 222 110 0 0 1 468 146" />
+            <path id="oval-bottom-arch" d="M 16 154 A 230 124 0 0 0 476 154" />
           </defs>
           <text class="curved-title-text">
             <textPath href="#oval-top-arch" startOffset="50%" text-anchor="middle">
@@ -368,10 +364,9 @@
           </text>
         </svg>
 
-        <!-- Hand-Sketched Double Pen-and-Ink Ellipse Border -->
-        <svg class="ink-ring-svg" viewBox="0 0 272 176" fill="none" xmlns="http://w3.org">
-          <ellipse cx="136" cy="88" rx="125" ry="77" stroke="#141413" stroke-width="1.4" stroke-opacity="0.85" />
-          <ellipse cx="137" cy="87" rx="128" ry="80" stroke="#141413" stroke-width="0.75" stroke-dasharray="18 6 42 8" stroke-opacity="0.65" />
+        <svg class="ink-ring-svg" viewBox="0 0 472 220" fill="none" xmlns="http://w3.org">
+          <ellipse cx="236" cy="110" rx="224" ry="98" stroke="#141413" stroke-width="1.4" stroke-opacity="0.85" />
+          <ellipse cx="237" cy="109" rx="228" ry="102" stroke="#141413" stroke-width="0.75" stroke-dasharray="18 6 42 8" stroke-opacity="0.65" />
         </svg>
 
         <img
@@ -388,19 +383,17 @@
       </nav>
     </main>
 
-
     <footer>© 2026 . Radicle Botanicals . All rights reserved.</footer>
 
     <script>
-      // 1. Slow Portal Zoom Transition Into Tea Blends
       const teaLink = document.getElementById("tea-blends-link");
       if (teaLink) {
         teaLink.addEventListener("click", (e) => {
           e.preventDefault();
           document.body.classList.add("portal-active");
           setTimeout(() => {
-            window.location.href = "tea-blends.html?portal=1";
-          }, 1100);
+            window.location.href = "tea-blends.html";
+          }, 880);
         });
       }
 
@@ -408,7 +401,6 @@
         document.body.classList.remove("portal-active");
       });
 
-      // 2. Shining Gold Gem Cursor Animation
       const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
       const gem2 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23fde047' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23ffffff'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23facc15'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fef9c3'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto`;
       let shine = false;
@@ -417,7 +409,6 @@
         document.body.style.cursor = shine ? gem2 : gem1;
       }, 450);
 
-      // 3. Interactive B&W Watercolor Ink Bloom on Mouse Move
       const canvas = document.getElementById("ink-canvas");
       const ctx = canvas.getContext("2d");
       let drops = [];
@@ -478,5 +469,4 @@
     </script>
   </body>
 </html>
-
 
