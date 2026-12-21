@@ -314,7 +314,10 @@
 
     </main>
 
-    <footer>© 2026 . Radidle Botanicals . All rights reserved.</footer>
+    <footer>© 2026 . Radicle Botanicals . All rights reserved.</footer>
+      
+
+    <script>
       const teaLink = document.getElementById("tea-blends-link");
       if (teaLink) {
         teaLink.addEventListener("click", (e) => {
@@ -322,13 +325,11 @@
           document.body.classList.add("portal-active");
           setTimeout(() => {
             window.location.href = "tea-blends.html?portal=1";
-          }, 1550);
+          }, 3100);
         });
       }
 
       window.addEventListener("pageshow", () => {
         document.body.classList.remove("portal-active");
       });
-
-    <script>
       const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
