@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>your site title</title>
+    <title>Radicle Botanicals</title>
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link
@@ -22,7 +22,7 @@
       html,
       body,
       a {
-        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto;
       }
 
       body {
@@ -147,6 +147,29 @@
         50% { transform: translateY(-6px); }
       }
 
+      /* Curved Elliptical Header Floating Over Top of Oval */
+      .curved-title-svg {
+        position: absolute;
+        top: -54px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 340px;
+        height: 150px;
+        pointer-events: none;
+        z-index: 5;
+        overflow: visible;
+      }
+
+      .curved-title-text {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2.35rem;
+        font-weight: 600;
+        font-style: italic;
+        letter-spacing: 0.08em;
+        fill: #141413;
+        opacity: 0.9;
+      }
+
       /* Hand-Sketched SVG Ink Rings Around the Oval */
       .ink-ring-svg {
         position: absolute;
@@ -246,53 +269,25 @@
         text-align: center;
         opacity: 0.85;
       }
-            /* Portal Zoom Animation When Entering Tea Blends */
+
+      /* Slow, Cinematic 3.2s Portal Expansion Into Tea Blends */
       .portal-active .sketch-oval-wrap {
         animation: none !important;
         z-index: 999 !important;
       }
 
       .portal-active .oval-media {
-        transform: scale(15);
-        filter: blur(4px);
-        opacity: 0.95;
-        transition: transform 1.6s cubic-bezier(0.7, 0, 0.2, 1), filter 1.4s ease, opacity 0.1.0s ease;
+        transform: scale(16);
+        transition: transform 3.2s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
       }
 
-      .portal-active .vine-ring-svg,
+      .portal-active .curved-title-svg,
+      .portal-active .ink-ring-svg,
       .portal-active .archive-nav,
       .portal-active footer {
         opacity: 0 !important;
-        transition: opacity 0.25s ease !important;
+        transition: opacity 0.8s ease !important;
       }
-      /* Curved Elliptical Header Floating Over Top of Oval */
-      .curved-title-svg {
-        position: absolute;
-        top: -54px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 340px;
-        height: 150px;
-        pointer-events: none;
-        z-index: 5;
-        overflow: visible;
-      }
-
-      .curved-title-text {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 2.35rem;
-        font-weight: 600;
-        font-style: italic;
-        letter-spacing: 0.08em;
-        fill: #141413;
-        opacity: 0.9;
-      }
-
-      .portal-active .curved-title-svg {
-        opacity: 0 !important;
-        transition: opacity 0.6s ease !important;
-      }
-
     </style>
   </head>
 
@@ -318,14 +313,6 @@
 
     <main>
       <div class="sketch-oval-wrap">
-        <!-- Hand-Sketched Double Pen-and-Ink Ellipse Border -->
-        <svg class="ink-ring-svg" viewBox="0 0 272 176" fill="none" xmlns="http://w3.org">
-          <ellipse cx="136" cy="88" rx="125" ry="77" stroke="#141413" stroke-width="1.4" stroke-opacity="0.85" />
-          <ellipse cx="137" cy="87" rx="128" ry="80" stroke="#141413" stroke-width="0.75" stroke-dasharray="18 6 42 8" stroke-opacity="0.65" />
-        </svg>
-
-        <!-- Replace YOUR-PHOTO.jpg below with your uploaded filename -->
-              <div class="sketch-oval-wrap">
         <!-- Large Curved Title Arching Over the Oval -->
         <svg class="curved-title-svg" viewBox="0 0 340 150">
           <defs>
@@ -337,27 +324,30 @@
             </textPath>
           </text>
         </svg>
+                <!-- Hand-Sketched Double Pen-and-Ink Ellipse Border -->
+        <svg class="ink-ring-svg" viewBox="0 0 272 176" fill="none" xmlns="http://w3.org">
+          <ellipse cx="136" cy="88" rx="125" ry="77" stroke="#141413" stroke-width="1.4" stroke-opacity="0.85" />
+          <ellipse cx="137" cy="87" rx="128" ry="80" stroke="#141413" stroke-width="0.75" stroke-dasharray="18 6 42 8" stroke-opacity="0.65" />
+        </svg>
 
         <img
           class="oval-media"
           src="hero.jpg"
-          alt="site centerpiece"
+          alt="Radicle Botanicals"
         />
       </div>
 
       <nav class="archive-nav" aria-label="Main sections">
-              <nav class="archive-nav" aria-label="Main sections">
         <a href="about.html">about</a>
-        <a href="tea-blends.html"id="tea-blends-link">tea blends</a>
+        <a href="tea-blends.html" id="tea-blends-link">tea blends</a>
         <a href="forum.html">forum</a>
       </nav>
-
     </main>
 
     <footer>© 2026 . Radicle Botanicals . All rights reserved.</footer>
-      
 
     <script>
+      // 1. Slow Portal Zoom Transition Into Tea Blends
       const teaLink = document.getElementById("tea-blends-link");
       if (teaLink) {
         teaLink.addEventListener("click", (e) => {
@@ -372,4 +362,76 @@
       window.addEventListener("pageshow", () => {
         document.body.classList.remove("portal-active");
       });
-      const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
+
+      // 2. Shining Gold Gem Cursor Animation
+      const gem1 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23facc15' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23fef08a'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23ca8a04'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fde047'/%3E%3C/svg%3E") 12 3, auto`;
+      const gem2 = `url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpolygon points='7,3 17,3 22,9 12,21 2,9' fill='%23fde047' stroke='%2378350f' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='7,3 17,3 15,9 9,9' fill='%23ffffff'/%3E%3Cpolygon points='2,9 9,9 12,21' fill='%23facc15'/%3E%3Cpolygon points='15,9 22,9 12,21' fill='%23eab308'/%3E%3Cpolygon points='9,9 15,9 12,21' fill='%23fef9c3'/%3E%3Cpath d='M5 1v4M3 3h4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, auto`;
+      let shine = false;
+      setInterval(() => {
+        shine = !shine;
+        document.body.style.cursor = shine ? gem2 : gem1;
+      }, 450);
+
+      // 3. Interactive B&W Watercolor Ink Bloom on Mouse Move
+      const canvas = document.getElementById("ink-canvas");
+      const ctx = canvas.getContext("2d");
+      let drops = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      let lastX = 0;
+      let lastY = 0;
+      window.addEventListener("mousemove", (e) => {
+        const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+        if (dist > 18) {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          drops.push({
+            x: e.clientX + (Math.random() - 0.5) * 14,
+            y: e.clientY + (Math.random() - 0.5) * 14,
+            r: 8 + Math.random() * 12,
+            maxR: 48 + Math.random() * 35,
+            alpha: 0.16,
+            isWhite: Math.random() > 0.45
+          });
+        }
+      });
+
+      function animateWatercolor() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.r += (d.maxR - d.r) * 0.035;
+          d.alpha *= 0.968;
+
+          const grad = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+          if (d.isWhite) {
+            grad.addColorStop(0, `rgba(255, 255, 255, ${d.alpha})`);
+            grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+          } else {
+            grad.addColorStop(0, `rgba(18, 18, 22, ${d.alpha})`);
+            grad.addColorStop(1, "rgba(18, 18, 22, 0)");
+          }
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (d.alpha < 0.005) {
+            drops.splice(i, 1);
+          }
+        }
+        requestAnimationFrame(animateWatercolor);
+      }
+      animateWatercolor();
+    </script>
+  </body>
+</html>
+
+
